@@ -11,7 +11,7 @@ from tensorflow.keras.layers import Dense
 from tensorflow.keras.utils import register_keras_serializable
 
 
-# Compatibility fix: lets a model saved with a different Keras version load here
+
 @register_keras_serializable(package="Custom")
 class CustomDense(Dense):
     def __init__(self, *args, **kwargs):
@@ -21,7 +21,7 @@ class CustomDense(Dense):
 
 tf.keras.utils.get_custom_objects()["Dense"] = CustomDense
 
-# Change "model.h5" if your model file has a different name
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "plantv49.h5")
 CLASS_NAMES_PATH = os.path.join(BASE_DIR, "class_names.json")
@@ -51,7 +51,7 @@ async def predict(request: Request):
         if not form:
             return {"status": "error", "message": "No form data received"}
 
-        # Use the first uploaded field, whatever the frontend calls it
+        
         uploaded_file = form[list(form.keys())[0]]
         contents = await uploaded_file.read()
         img = Image.open(io.BytesIO(contents)).convert("RGB").resize((224, 224))
@@ -65,7 +65,7 @@ async def predict(request: Request):
             "status": "success",
             "diagnosis": diagnosis,
             "confidence": float(predictions[top_idx]),
-            # General advice: the same text is returned for every class
+        
             "recommendation": "Prune infected foliage, optimize drainage parameters, and check crop progression daily.",
         }
 
